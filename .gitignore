@@ -1,0 +1,16 @@
+# secrets and loot
+*.pem
+*.key
+*.env
+loot/
+lootdir/
+*.restore
+*.kirbi
+*.ccache
+
+# VM and OS junk
+*.vmdk
+*.vmx
+*.iso
+.DS_Store
+Thumbs.db
