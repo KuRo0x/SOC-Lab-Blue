@@ -1,6 +1,6 @@
 # SOC-Lab-Blue
 
-Blue-team SOC detection lab (v3). A segmented Active Directory environment with pfSense VLANs, Suricata IDS, an Elastic SIEM, and Sigma detections mapped to MITRE ATT&CK.
+Blue-team SOC detection lab (v3). A segmented Active Directory environment with pfSense zone routing, Suricata IDS, an Elastic SIEM, and Sigma detections mapped to MITRE ATT&CK.
 
 > Status: **rebuild in progress**. See [STATUS.md](./STATUS.md). This is the successor to my v2 lab (soc-lab-v2), which was decommissioned after a PC reset.
 
@@ -8,7 +8,7 @@ Blue-team SOC detection lab (v3). A segmented Active Directory environment with 
 
 | Area | v2 | v3 |
 |---|---|---|
-| Network | Flat 172.16.0.0/24 | VLAN-segmented zones with firewall rules between them |
+| Network | Flat 172.16.0.0/24 | Segmented zones (one VMnet each) with pfSense firewall rules between them |
 | Agents | Winlogbeat / Filebeat | Fleet-managed Elastic Agent |
 | Suricata to SIEM | pfSense syslog (UDP, truncation) | EVE JSON file output, forwarded over TCP |
 | Alerting | Not done | Kibana alert connector plus exported rules and dashboards |
@@ -16,20 +16,21 @@ Blue-team SOC detection lab (v3). A segmented Active Directory environment with 
 
 ## Network zones
 
-See [docs/vlan-plan.md](./docs/vlan-plan.md).
+One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./docs/network-plan.md) and [docs/firewall-rules.md](./docs/firewall-rules.md).
 
-| VLAN | Zone | Subnet | Hosts |
+| Zone | VMnet | Subnet | Hosts |
 |---|---|---|---|
-| 10 | Attacker | 10.10.10.0/24 | Kali |
-| 20 | Servers | 10.10.20.0/24 | Domain Controller, ELK |
-| 30 | Clients | 10.10.30.0/24 | Win10, Ubuntu |
-| 40 | Malware | 10.10.40.0/24 | FLARE-VM (isolated) |
+| Attacker | VMnet10 | 10.10.10.0/24 | Kali |
+| Servers | VMnet12 | 10.10.20.0/24 | Domain Controller, ELK |
+| Clients | VMnet13 | 10.10.30.0/24 | Win10, Ubuntu |
+| Malware | VMnet14 | 10.10.40.0/24 | FLARE-VM (isolated) |
 
 ## Tech stack
 
 | Tool | Purpose | Version |
 |---|---|---|
-| pfSense CE | Firewall, VLANs | TBD |
+| VMware Workstation | Hypervisor, host-only VMnets | TBD |
+| pfSense CE | Firewall, zone routing | 2.9.2 |
 | Suricata | Network IDS | TBD |
 | Elasticsearch / Kibana / Fleet | SIEM | TBD (pin one version) |
 | Elastic Agent + Sysmon | Endpoint telemetry | TBD |
@@ -43,7 +44,7 @@ See [docs/vlan-plan.md](./docs/vlan-plan.md).
 | INC-001 | LLMNR Poisoning + NTLM Relay | T1557.001 | Planned |
 | INC-002 | AS-REP Roasting | T1558.004 | Planned |
 | INC-003 | Kerberoasting | T1558.003 | Planned |
-| INC-004 | Pass-the-Hash (flat vs VLAN comparison) | T1550.002 | Planned |
+| INC-004 | Pass-the-Hash (flat vs segmented comparison) | T1550.002 | Planned |
 | INC-005 | DCSync | T1003.006 | Planned |
 | INC-006 | Malware Detonation + C2 Beacon | T1071.001 | Planned |
 | INC-007 | Phishing, Macro, PowerShell | T1566.001 | Planned |
