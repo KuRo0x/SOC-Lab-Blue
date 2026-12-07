@@ -1,6 +1,6 @@
 # Lab Status (single source of truth)
 
-Last updated: 2026-12-04
+Last updated: 2026-12-07
 
 Update this file in the same commit as every change.
 
@@ -12,6 +12,7 @@ Update this file in the same commit as every change.
 - [x] Kali (SOC-ATK01-Kali) on ATTACKER, 10.10.10.10/24, internet and DNS verified
 - [x] Firewall aliases created (NET_SERVERS, NET_CLIENTS, NET_MALWARE, NET_ATTACKER, RFC1918)
 - [x] ATTACKER rules built and tested (see docs/firewall-rules.md)
+- [x] DMZ design documented (docs/dmz-plan.md), not built
 
 ## Next (in order)
 
@@ -23,6 +24,13 @@ Update this file in the same commit as every change.
 - [ ] Domain Controller, Win10, Ubuntu enrolled and healthy
 - [ ] Re-run INC-001 to INC-006, then build INC-007
 - [ ] Kibana alert connector, dashboards, export all rules
+
+## Planned (later)
+
+- [ ] DMZ zone: VMnet15, 10.10.50.0/24, new pfSense NIC, Ubuntu web host (docs/dmz-plan.md)
+- [ ] DMZ firewall rules and ATTACKER-to-DMZ pass rule
+- [ ] Web host services and telemetry (Apache/Nginx, SSH, auditd, Elastic Agent)
+- [ ] INC-008 to INC-011 (web exploitation, SSH brute force, Linux privesc, DMZ pivot)
 
 ## Known risks
 
