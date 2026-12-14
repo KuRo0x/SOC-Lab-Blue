@@ -21,6 +21,31 @@ Design: one host-only VMware VMnet per zone, all routed and filtered by pfSense.
 
 The DMZ zone is planned, not built. See [dmz-plan.md](./dmz-plan.md).
 
+## Host addressing (static)
+
+| Host | VM name | Zone | IP | Gateway | DNS |
+|---|---|---|---|---|---|
+| pfSense | SOC-FW01-pfSense | all | .1 in each zone | n/a | upstream |
+| Kali | SOC-ATK01-Kali | Attacker | 10.10.10.10 | 10.10.10.1 | 10.10.10.1 |
+| Domain Controller | SOC-DC01 | Servers | 10.10.20.10 | 10.10.20.1 | 127.0.0.1 (forwarder: 10.10.20.1) |
+| ELK + Fleet Server | SOC-SIEM01-ELK | Servers | 10.10.20.20 | 10.10.20.1 | 10.10.20.10 |
+| Windows 10 client | SOC-WS01-Win10 | Clients | 10.10.30.10 | 10.10.30.1 | 10.10.20.10 |
+| Ubuntu client | SOC-LNX01-Ubuntu | Clients | 10.10.30.20 | 10.10.30.1 | 10.10.20.10 |
+| FLARE-VM | SOC-MAL01-FLARE | Malware | 10.10.40.10 | 10.10.40.1 | none |
+
+Client DNS always points at the DC (10.10.20.10). Kali keeps pfSense DNS.
+
+## Layer-2 attacks and segmentation
+
+LLMNR, NBT-NS and mDNS poisoning (INC-001) are link-local broadcast/multicast. pfSense does not route them, so Kali in ATTACKER cannot poison Win10 in CLIENTS.
+
+INC-001 therefore runs as an **insider / compromised-host** scenario:
+
+1. Add a temporary second NIC to Kali on VMnet13 (CLIENTS), static 10.10.30.66, no gateway.
+2. Run the exercise, then remove the NIC and record it in the incident write-up.
+
+This is realistic (most poisoning starts from a foothold already on the user LAN) and shows the reader that you understand what segmentation does and does not stop.
+
 VMware DHCP is disabled on the zone VMnets and the host adapters are disconnected, so the host has no path into the zones. Addresses are static.
 
 ## Firewall intent

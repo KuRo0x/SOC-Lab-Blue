@@ -21,9 +21,9 @@ One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./
 | Zone | VMnet | Subnet | Hosts |
 |---|---|---|---|
 | Attacker | VMnet10 | 10.10.10.0/24 | Kali |
-| Servers | VMnet12 | 10.10.20.0/24 | Domain Controller, ELK |
-| Clients | VMnet13 | 10.10.30.0/24 | Win10, Ubuntu |
-| Malware | VMnet14 | 10.10.40.0/24 | FLARE-VM (isolated) |
+| Servers | VMnet12 | 10.10.20.0/24 | Domain Controller (.10), ELK (.20) |
+| Clients | VMnet13 | 10.10.30.0/24 | Win10 (.10), Ubuntu (.20) |
+| Malware | VMnet14 | 10.10.40.0/24 | FLARE-VM (.10, isolated) |
 
 ## Tech stack
 
@@ -41,7 +41,7 @@ One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./
 
 | ID | Name | Technique | Status |
 |---|---|---|---|
-| INC-001 | LLMNR Poisoning + NTLM Relay | T1557.001 | Planned |
+| INC-001 | LLMNR Poisoning + NTLM Relay (insider scenario, see network-plan) | T1557.001 | Planned |
 | INC-002 | AS-REP Roasting | T1558.004 | Planned |
 | INC-003 | Kerberoasting | T1558.003 | Planned |
 | INC-004 | Pass-the-Hash (flat vs segmented comparison) | T1550.002 | Planned |
@@ -50,6 +50,8 @@ One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./
 | INC-007 | Phishing, Macro, PowerShell | T1566.001 | Planned |
 
 ## Repo layout
+
+Build order, RAM profiles and the job-skill layer (Sentinel, Splunk, detection-as-code, triage pack): [docs/roadmap.md](./docs/roadmap.md).
 
 `docs/` architecture and build guide, `infrastructure/` per-VM notes, `configs/` sanitized configs, `detection/` Sigma and Kibana exports, `incidents/` write-ups and evidence, `playbooks/` IR playbooks, `scripts/` helpers.
 
