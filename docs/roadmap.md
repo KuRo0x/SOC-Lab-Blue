@@ -8,13 +8,13 @@ Host keeps about 3 GB. Never run more than one profile at a time.
 
 | VM | RAM | Core (AD attacks) | Linux / DMZ | Malware |
 |---|---|---|---|---|
-| SOC-FW01-pfSense | 1 GB (1.5 GB with Suricata on 2+ NICs) | yes | yes | yes |
-| SOC-SIEM01-ELK (ES heap 2 GB) | 5 GB | yes | yes | yes |
-| SOC-DC01 | 2 GB | yes | no | no |
-| SOC-WS01-Win10 | 2.5 GB | yes | no | yes |
-| SOC-ATK01-Kali | 2 GB | yes | yes | no |
-| SOC-LNX01-Ubuntu / DMZ web | 1.5 GB | no | yes | no |
-| SOC-MAL01-FLARE | 3 GB | no | no | yes |
+| `Gatekeeper` (pfSense) | 1 GB (1.5 GB with Suricata on 2+ NICs) | yes | yes | yes |
+| `Sentinel-Eye` (ELK, ES heap 2 GB) | 5 GB | yes | yes | yes |
+| `Citadel-DC` (Win Server 2025) | 2 GB | yes | no | no |
+| `Win10-Client` | 2–2.5 GB | yes | no | yes |
+| `Red-Viper` (Kali) | 2 GB | yes | yes | no |
+| `Redhat-Hydra` (RHEL 10) / DMZ web | 1.5–2 GB | no | yes | no |
+| `Reaper-Lab` (FLARE-VM) | 2.5–3 GB | no | no | yes |
 | **Total** | | **12.5 GB** | **9.5 GB** | **11 GB** |
 
 ELK tuning: set `-Xms2g -Xmx2g` in `/etc/elasticsearch/jvm.options.d/heap.options`, single-node discovery, and disable ML (`xpack.ml.enabled: false`).

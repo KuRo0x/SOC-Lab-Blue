@@ -12,10 +12,10 @@ Design: one host-only VMware VMnet per zone, all routed and filtered by pfSense.
 
 | Zone | VMnet | Subnet | Gateway (pfSense) | pfSense NIC | Hosts |
 |---|---|---|---|---|---|
-| Attacker | VMnet10 | 10.10.10.0/24 | 10.10.10.1 | em4 | Kali (10.10.10.10) |
-| Servers | VMnet12 | 10.10.20.0/24 | 10.10.20.1 | em1 | DC, ELK |
-| Clients | VMnet13 | 10.10.30.0/24 | 10.10.30.1 | em2 | Win10, Ubuntu |
-| Malware | VMnet14 | 10.10.40.0/24 | 10.10.40.1 | em3 | FLARE-VM (isolated) |
+| Attacker | VMnet10 | 10.10.10.0/24 | 10.10.10.1 | em4 | Kali — `Red-Viper` (10.10.10.10) |
+| Servers | VMnet12 | 10.10.20.0/24 | 10.10.20.1 | em1 | `Citadel-DC` (.10), `Sentinel-Eye` ELK (.20) |
+| Clients | VMnet13 | 10.10.30.0/24 | 10.10.30.1 | em2 | `Win10-Client` (.10), `Redhat-Hydra` RHEL 10 (.20) |
+| Malware | VMnet14 | 10.10.40.0/24 | 10.10.40.1 | em3 | `Reaper-Lab` FLARE-VM (.10, isolated) |
 | DMZ (planned) | VMnet15 | 10.10.50.0/24 | 10.10.50.1 | em5 (new NIC) | Ubuntu web host (10.10.50.10) |
 | WAN | VMnet8 (NAT) | DHCP | n/a | em0 | pfSense only |
 
@@ -23,15 +23,15 @@ The DMZ zone is planned, not built. See [dmz-plan.md](./dmz-plan.md).
 
 ## Host addressing (static)
 
-| Host | VM name | Zone | IP | Gateway | DNS |
+| Host | VM display name | Zone | IP | Gateway | DNS |
 |---|---|---|---|---|---|
-| pfSense | SOC-FW01-pfSense | all | .1 in each zone | n/a | upstream |
-| Kali | SOC-ATK01-Kali | Attacker | 10.10.10.10 | 10.10.10.1 | 10.10.10.1 |
-| Domain Controller | SOC-DC01 | Servers | 10.10.20.10 | 10.10.20.1 | 127.0.0.1 (forwarder: 10.10.20.1) |
-| ELK + Fleet Server | SOC-SIEM01-ELK | Servers | 10.10.20.20 | 10.10.20.1 | 10.10.20.10 |
-| Windows 10 client | SOC-WS01-Win10 | Clients | 10.10.30.10 | 10.10.30.1 | 10.10.20.10 |
-| Ubuntu client | SOC-LNX01-Ubuntu | Clients | 10.10.30.20 | 10.10.30.1 | 10.10.20.10 |
-| FLARE-VM | SOC-MAL01-FLARE | Malware | 10.10.40.10 | 10.10.40.1 | none |
+| pfSense | `Gatekeeper` | all | .1 in each zone | n/a | upstream |
+| Kali | `Red-Viper` | Attacker | 10.10.10.10 | 10.10.10.1 | 10.10.10.1 |
+| Domain Controller (Server 2025) | `Citadel-DC` | Servers | 10.10.20.10 | 10.10.20.1 | 127.0.0.1 (forwarder: 10.10.20.1) |
+| ELK + Fleet Server (Ubuntu 24.04) | `Sentinel-Eye` | Servers | 10.10.20.20 | 10.10.20.1 | 10.10.20.10 |
+| Windows 10 client | `Win10-Client` | Clients | 10.10.30.10 | 10.10.30.1 | 10.10.20.10 |
+| RHEL 10 Linux client | `Redhat-Hydra` | Clients | 10.10.30.20 | 10.10.30.1 | 10.10.20.10 |
+| FLARE-VM | `Reaper-Lab` | Malware | 10.10.40.10 | 10.10.40.1 | none |
 
 Client DNS always points at the DC (10.10.20.10). Kali keeps pfSense DNS.
 

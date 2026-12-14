@@ -16,8 +16,16 @@ Update this file in the same commit as every change.
 - [x] Phase 1 rules designed for CLIENTS, SERVERS, MALWARE (docs/firewall-rules.md), not yet applied
 - [x] Static host IP plan and INC-001 layer-2 constraint documented (docs/network-plan.md)
 - [x] Roadmap, RAM profiles and stop rule documented (docs/roadmap.md)
+- [x] Live 7-VM inventory and pre-flight fixes documented (docs/vm-inventory.md)
+- [x] Step-by-step build checklist and AI rules added (docs/step-by-step-build.md, AGENTS.md)
+- [x] Reusable Sysmon config (sysmon-modular v4.90) and incident template imported (configs/sysmon/, incidents/_TEMPLATE/)
 
-## Next (in order, see docs/roadmap.md)
+## Next (in order, see docs/step-by-step-build.md)
+
+Stage 0 Pre-Flight
+
+- [ ] Tune VMware RAM sizes (`Gatekeeper` 1024 MB, `Red-Viper` 2048 MB, `Sentinel-Eye` 5120 MB)
+- [ ] Switch `Windows 10 x64 (2)` (`Win10-Client`) NIC from NAT to VMnet13 (`CLIENTS`)
 
 P1 Network (week 1)
 
@@ -35,8 +43,8 @@ P2 SIEM core (weeks 1-2)
 
 P3 Endpoints (week 2)
 
-- [ ] DC promoted at 10.10.20.10; Win10 (10.10.30.10) and Ubuntu (10.10.30.20) joined/configured
-- [ ] Elastic Agent + Sysmon enrolled and healthy on DC, Win10, Ubuntu
+- [ ] `Citadel-DC` (Server 2025) promoted at 10.10.20.10; `Win10-Client` (10.10.30.10) and `Redhat-Hydra` RHEL 10 (10.10.30.20) configured
+- [ ] Elastic Agent + Sysmon enrolled and healthy on `Citadel-DC`, `Win10-Client`, `Redhat-Hydra`
 
 P4 Re-validate (weeks 3-4, stop rule at end of week 4)
 

@@ -20,10 +20,10 @@ One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./
 
 | Zone | VMnet | Subnet | Hosts |
 |---|---|---|---|
-| Attacker | VMnet10 | 10.10.10.0/24 | Kali |
-| Servers | VMnet12 | 10.10.20.0/24 | Domain Controller (.10), ELK (.20) |
-| Clients | VMnet13 | 10.10.30.0/24 | Win10 (.10), Ubuntu (.20) |
-| Malware | VMnet14 | 10.10.40.0/24 | FLARE-VM (.10, isolated) |
+| Attacker | VMnet10 | 10.10.10.0/24 | `Red-Viper` — Kali (.10) |
+| Servers | VMnet12 | 10.10.20.0/24 | `Citadel-DC` — Win Server 2025 (.10), `Sentinel-Eye` — Ubuntu ELK (.20) |
+| Clients | VMnet13 | 10.10.30.0/24 | `Win10-Client` — Win10 (.10), `Redhat-Hydra` — RHEL 10 (.20) |
+| Malware | VMnet14 | 10.10.40.0/24 | `Reaper-Lab` — FLARE-VM (.10, isolated) |
 
 ## Tech stack
 
@@ -51,7 +51,7 @@ One host-only VMware VMnet per zone, no VLAN tags. See [docs/network-plan.md](./
 
 ## Repo layout
 
-Build order, RAM profiles and the job-skill layer (Sentinel, Splunk, detection-as-code, triage pack): [docs/roadmap.md](./docs/roadmap.md).
+Build order, VM inventory, RAM profiles, step-by-step build checklist, and the job-skill layer (Sentinel, Splunk, detection-as-code, triage pack): [docs/roadmap.md](./docs/roadmap.md), [docs/vm-inventory.md](./docs/vm-inventory.md), [docs/step-by-step-build.md](./docs/step-by-step-build.md).
 
 `docs/` architecture and build guide, `infrastructure/` per-VM notes, `configs/` sanitized configs, `detection/` Sigma and Kibana exports, `incidents/` write-ups and evidence, `playbooks/` IR playbooks, `scripts/` helpers.
 
