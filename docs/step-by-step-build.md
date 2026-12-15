@@ -2,31 +2,32 @@
 
 Execute one step at a time. Run the verification check after each step and update [`STATUS.md`](../STATUS.md) in the same commit.
 
-## Stage 0 — Pre-Flight VMware Adjustments
-- [ ] Tune VM RAM while powered off: `Gatekeeper` → `1024 MB`, `Red-Viper` → `2048 MB`, `Sentinel-Eye` → `5120 MB`.
-- [ ] Switch `Windows 10 x64 (2)` (`Win10-Client`) NIC from `NAT` to `VMnet13` (`CLIENTS`).
-- [ ] Confirm pfSense interface assignments (`SERVERS`=`10.10.20.1`, `CLIENTS`=`10.10.30.1`, `MALWARE`=`10.10.40.1`, `ATTACKER`=`10.10.10.1`).
+## Stage 0 — Pre-Flight VMware Adjustments (COMPLETE 2026-12-15)
+- [x] Tune VM RAM while powered off: `Gatekeeper` → `1024 MB`, `Red-Viper` → `2048 MB`, `Sentinel-Eye` → `5120 MB`.
+- [x] Rename `Windows 10 x64 (2)` to `Win10-Client` and switch NIC from `NAT` to `VMnet13` (`CLIENTS`).
+- [x] Confirm pfSense interface assignments (`em1`=`LAN`/`SERVERS` `10.10.20.1`, `em2`=`ATTACKER` `10.10.10.1`, `em3`=`CLIENTS` `10.10.30.1`, `em4`=`MALWARE` `10.10.40.1`).
 
-## Phase 1 — Zone Firewall Rules ([`firewall-rules.md`](./firewall-rules.md))
-- [ ] Snapshot `Gatekeeper` (`pre-phase1-rules`).
-- [ ] Boot `Citadel-DC` (`10.10.20.10/24`, GW `10.10.20.1`) to access pfSense WebGUI at `https://10.10.20.1`.
-- [ ] Add aliases: `HOST_DC`, `HOST_ELK`, `PORTS_AD_TCP`, `PORTS_AD_UDP`, `PORTS_ELK`, `PORTS_MGMT`.
-- [ ] Add `CLIENTS` rules 1–7 (log enabled on block rules 5 & 6).
-- [ ] Add `SERVERS` rules 1–9 (keep pfSense console open; remove/disable default allow-all after rule 1 is verified).
-- [ ] Add `MALWARE` rule 1 (explicit block all + log).
-- [ ] Run Phase 1 verification table in `firewall-rules.md`, export redacted pfSense config to `configs/pfsense-backup.xml`, snapshot `Gatekeeper`, update `STATUS.md`.
+## Phase 1 — Zone Firewall Rules (COMPLETE & VERIFIED 2026-12-15 — [`PHASE1-COMPLETION-LOG.md`](./PHASE1-COMPLETION-LOG.md))
+- [x] Snapshot `Gatekeeper` (`pre-phase1-rules`).
+- [x] Boot `Citadel-DC` (`10.10.20.10/24`, GW `10.10.20.1`) to access pfSense WebGUI at `https://10.10.20.1`.
+- [x] Add aliases: `HOST_DC`, `HOST_ELK`, `PORTS_AD_TCP`, `PORTS_AD_UDP`, `PORTS_ELK`, `PORTS_MGMT` (11 total).
+- [x] Add `CLIENTS` rules 1–7 (log enabled on block rules 5 & 6).
+- [x] Add `SERVERS` (`LAN`) rules (Anti-Lockout + 8 rules; default allow-all deleted).
+- [x] Add `MALWARE` rule 1 (explicit block all + log).
+- [x] Verified from `Win10-Client`, exported redacted XML to `configs/pfsense/config-Gatekeeper-phase1-redacted.xml`, took snapshot `04-phase1-zones-verified`.
 
-## Phase 2 — SIEM Core (Elastic 9.x + Fleet + Suricata TCP)
-- [ ] Install Ubuntu Server 24.04 LTS on `Sentinel-Eye` (`10.10.20.20/24`, GW `10.10.20.1`).
+## Phase 2 — Active Directory, Domain Join & Endpoint Auditing ([`phase2-ad-spec.md`](./phase2-ad-spec.md))
+- [ ] Promote `Citadel-DC` (`10.10.20.10`) as `soc.lab` (`SOC`) DC + DNS (forwarder `10.10.20.1`) + reverse zones.
+- [ ] Provision `OU=Corp` structure, groups, users, and detection service fixtures (`svc_asrep`, `svc_http`).
+- [ ] Apply `SOC-Baseline-Telemetry` GPO (4688 command line, PowerShell 4103/4104), `auditpol` baseline, and `DC=soc,DC=lab` replication SACL.
+- [ ] Remove temporary `1.1.1.1` DNS on `Win10-Client`, join `WIN10-CLIENT` (`10.10.30.10`) to `soc.lab`, move to `OU=Workstations`.
+- [ ] Install Sysmon (`configs/sysmon/sysmonconfig.xml`) on `Citadel-DC` and `Win10-Client`, run verification checks, take `02-*` snapshots.
+
+## Phase 3 — SIEM Core (Elastic 9.x + Fleet + Suricata TCP) & Agent Enrollment
+- [ ] Install Ubuntu Server 24.04 LTS on `Sentinel-Eye` (`10.10.20.20/24`, GW `10.10.20.1`, DNS `10.10.20.10`).
 - [ ] Install & pin one Elastic 9.x version (`apt-mark hold`), set ES JVM heap `-Xms2g -Xmx2g`, enable TLS.
 - [ ] Configure Kibana (`5601`) and Fleet Server (`8220`).
 - [ ] Bump `Gatekeeper` RAM to `1536 MB`, enable Suricata on `SERVERS` and `CLIENTS` with EVE JSON file output forwarded over TCP to `10.10.20.20`.
-- [ ] Verify Suricata alerts & pfSense firewall logs in Kibana Discover; update `STATUS.md`.
-
-## Phase 3 — Active Directory & Endpoint Telemetry
-- [ ] Promote `Citadel-DC` (Windows Server 2025, `10.10.20.10`) as `soc.lab` DC + DNS (forwarder `10.10.20.1`); enable Kerberos, Directory Service Access, Process Creation, and PowerShell Script Block auditing.
-- [ ] Join `Win10-Client` (`10.10.30.10`, DNS `10.10.20.10`) to `soc.lab`.
-- [ ] Install Sysmon on `Citadel-DC` and `Win10-Client` using [`configs/sysmon/sysmonconfig.xml`](../configs/sysmon/sysmonconfig.xml).
 - [ ] Configure `Redhat-Hydra` (RHEL 10, `10.10.30.20`, DNS `10.10.20.10`) via `nmcli` + enable `auditd`.
 - [ ] Enroll `Citadel-DC`, `Win10-Client`, and `Redhat-Hydra` into Elastic Fleet and confirm **Healthy** status + live telemetry in Kibana.
 

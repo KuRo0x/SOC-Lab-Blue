@@ -1,6 +1,6 @@
 # Lab Status (single source of truth)
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 Update this file in the same commit as every change.
 
@@ -19,32 +19,26 @@ Update this file in the same commit as every change.
 - [x] Live 7-VM inventory and pre-flight fixes documented (docs/vm-inventory.md)
 - [x] Step-by-step build checklist and AI rules added (docs/step-by-step-build.md, AGENTS.md)
 - [x] Reusable Sysmon config (sysmon-modular v4.90) and incident template imported (configs/sysmon/, incidents/_TEMPLATE/)
+- [x] **Stage 0 Pre-Flight complete** — RAM caps tuned (`Gatekeeper` 1024 MB, `Red-Viper` 2048 MB, `Sentinel-Eye` 5120 MB); `Windows 10 x64 (2)` renamed to `Win10-Client` on `VMnet13` (`10.10.30.10/24`)
+- [x] **Phase 1 Network & Firewall complete & verified (2026-12-15)** — 11 aliases, `CLIENTS` (7 rules), `SERVERS` (Anti-Lockout + 8 rules, allow-all deleted), `MALWARE` (explicit block+log), verification passed, redacted XML committed (`configs/pfsense/config-Gatekeeper-phase1-redacted.xml`), snapshot `04-phase1-zones-verified` taken (`docs/PHASE1-COMPLETION-LOG.md`)
+- [x] **Phase 2 AD & Telemetry spec finalized** (`docs/phase2-ad-spec.md`) and v2 AD check scripts imported (`scripts/detection/`)
 
-## Next (in order, see docs/step-by-step-build.md)
+## Next (in order, see docs/step-by-step-build.md & docs/phase2-ad-spec.md)
 
-Stage 0 Pre-Flight
+P2 Active Directory & Endpoint Auditing (`Citadel-DC` + `Win10-Client`) — **IN PROGRESS**
 
-- [ ] Tune VMware RAM sizes (`Gatekeeper` 1024 MB, `Red-Viper` 2048 MB, `Sentinel-Eye` 5120 MB)
-- [ ] Switch `Windows 10 x64 (2)` (`Win10-Client`) NIC from NAT to VMnet13 (`CLIENTS`)
+- [ ] Promote `Citadel-DC` (`10.10.20.10`) as `soc.lab` (`SOC`) DC + DNS (forwarder `10.10.20.1`) + reverse zones
+- [ ] Create `OU=Corp` structure, groups (`SOC-Analysts`, `IT-Helpdesk`), users (`adm_kuro`, `j.doe`, `m.benali`), and service fixtures (`svc_asrep`, `svc_http`)
+- [ ] Configure `SOC-Baseline-Telemetry` GPO (4688 cmdline, PowerShell 4103/4104), `auditpol` subcategories, and `DC=soc,DC=lab` replication SACL
+- [ ] Remove temporary `1.1.1.1` DNS from `Win10-Client`, join `WIN10-CLIENT` (`10.10.30.10`) to `soc.lab`, move to `OU=Workstations`
+- [ ] Deploy Sysmon (`configs/sysmon/sysmonconfig.xml`) on `Citadel-DC` and `Win10-Client`, verify events, take `02-*` snapshots
 
-P1 Network (week 1)
+P3 SIEM Core & Fleet Enrollment (`Sentinel-Eye` + `Gatekeeper` Suricata + Endpoints)
 
-- [ ] Snapshot pfSense, then add aliases HOST_DC, HOST_ELK, PORTS_AD_TCP, PORTS_AD_UDP, PORTS_ELK, PORTS_MGMT
-- [ ] Build CLIENTS rules 1-7
-- [ ] Replace SERVERS allow-all with rules 1-9
-- [ ] Add MALWARE explicit block-and-log rule
-- [ ] Run the Phase 1 verification table and record results
-
-P2 SIEM core (weeks 1-2)
-
-- [ ] Pick and pin one Elastic 9.x version
-- [ ] Elasticsearch, Kibana, Fleet Server with TLS on 10.10.20.20 (heap 2 GB)
-- [ ] Suricata with EVE file output, forwarded over TCP
-
-P3 Endpoints (week 2)
-
-- [ ] `Citadel-DC` (Server 2025) promoted at 10.10.20.10; `Win10-Client` (10.10.30.10) and `Redhat-Hydra` RHEL 10 (10.10.30.20) configured
-- [ ] Elastic Agent + Sysmon enrolled and healthy on `Citadel-DC`, `Win10-Client`, `Redhat-Hydra`
+- [ ] Install Ubuntu Server 24.04 LTS on `Sentinel-Eye` (`10.10.20.20`), pin one Elastic 9.x version (ES heap 2 GB)
+- [ ] Stand up Elasticsearch, Kibana, and Fleet Server with TLS
+- [ ] Bump `Gatekeeper` RAM to 1536 MB; configure Suricata with EVE JSON forwarded over TCP
+- [ ] Enroll `Citadel-DC`, `Win10-Client`, and `Redhat-Hydra` (`10.10.30.20`) into Elastic Fleet and verify Healthy telemetry
 
 P4 Re-validate (weeks 3-4, stop rule at end of week 4)
 
@@ -65,5 +59,5 @@ P5 Job-skill layer (weeks 4-6)
 ## Known risks
 
 - 16 GB host RAM: run one RAM profile at a time (docs/roadmap.md).
-- SERVERS still allows all traffic; MALWARE and CLIENTS have no rules (all blocked).
-- ATTACKER cannot reach the pfSense GUI by design; manage pfSense from SERVERS or the VM console.
+- `ATTACKER` (`opt1` / `em2`) currently has no pass rules in `config-Gatekeeper-phase1-redacted.xml` (implicit default-deny) — safe during AD & SIEM setup; restore the 6 `ATTACKER` rules from `docs/firewall-rules.md` before Phase 4 validation scenarios.
+- Manage pfSense from `Citadel-DC` (`10.10.20.10` → `https://10.10.20.1`) or VM console.

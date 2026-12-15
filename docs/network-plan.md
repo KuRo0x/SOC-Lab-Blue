@@ -12,10 +12,10 @@ Design: one host-only VMware VMnet per zone, all routed and filtered by pfSense.
 
 | Zone | VMnet | Subnet | Gateway (pfSense) | pfSense NIC | Hosts |
 |---|---|---|---|---|---|
-| Attacker | VMnet10 | 10.10.10.0/24 | 10.10.10.1 | em4 | Kali — `Red-Viper` (10.10.10.10) |
-| Servers | VMnet12 | 10.10.20.0/24 | 10.10.20.1 | em1 | `Citadel-DC` (.10), `Sentinel-Eye` ELK (.20) |
-| Clients | VMnet13 | 10.10.30.0/24 | 10.10.30.1 | em2 | `Win10-Client` (.10), `Redhat-Hydra` RHEL 10 (.20) |
-| Malware | VMnet14 | 10.10.40.0/24 | 10.10.40.1 | em3 | `Reaper-Lab` FLARE-VM (.10, isolated) |
+| Attacker | VMnet10 | 10.10.10.0/24 | 10.10.10.1 | em2 (`opt1`) | Kali — `Red-Viper` (10.10.10.10) |
+| Servers | VMnet12 | 10.10.20.0/24 | 10.10.20.1 | em1 (`lan`) | `Citadel-DC` (.10), `Sentinel-Eye` ELK (.20) |
+| Clients | VMnet13 | 10.10.30.0/24 | 10.10.30.1 | em3 (`opt2`) | `Win10-Client` (.10), `Redhat-Hydra` RHEL 10 (.20) |
+| Malware | VMnet14 | 10.10.40.0/24 | 10.10.40.1 | em4 (`opt3`) | `Reaper-Lab` FLARE-VM (.10, isolated) |
 | DMZ (planned) | VMnet15 | 10.10.50.0/24 | 10.10.50.1 | em5 (new NIC) | Ubuntu web host (10.10.50.10) |
 | WAN | VMnet8 (NAT) | DHCP | n/a | em0 | pfSense only |
 

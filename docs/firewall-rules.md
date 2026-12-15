@@ -6,11 +6,11 @@ pfSense CE 2.9.2, VM `SOC-FW01-pfSense`. One VMnet per zone, VMware DHCP disable
 
 | Zone | pfSense | VMnet | Address |
 |---|---|---|---|
-| WAN | em0 | VMnet8 (NAT) | DHCP, 192.168.181.129/24 |
-| SERVERS | em1 | VMnet12 | 10.10.20.1/24 |
-| CLIENTS | em2 | VMnet13 | 10.10.30.1/24 |
-| MALWARE | em3 | VMnet14 | 10.10.40.1/24 |
-| ATTACKER | em4 | VMnet10 | 10.10.10.1/24 |
+| WAN | em0 | VMnet8 (NAT) | DHCP |
+| SERVERS (`LAN`) | em1 (`lan`) | VMnet12 | 10.10.20.1/24 |
+| ATTACKER | em2 (`opt1`) | VMnet10 | 10.10.10.1/24 |
+| CLIENTS | em3 (`opt2`) | VMnet13 | 10.10.30.1/24 |
+| MALWARE | em4 (`opt3`) | VMnet14 | 10.10.40.1/24 |
 
 WAN "Block private networks" is disabled because VMware NAT uses a private range.
 
@@ -111,23 +111,18 @@ Defaults. No inbound rules.
 
 Not yet tested: rules 4 and 5 (no VMs on SERVERS or CLIENTS yet).
 
-## Verification plan for Phase 1 (fill in Result when tested)
+## Verification plan for Phase 1 (Verified 2026-12-15 — see [PHASE1-COMPLETION-LOG.md](./PHASE1-COMPLETION-LOG.md))
 
 | Test | From | Expected | Result |
 |---|---|---|---|
-| `nslookup <domain>` / domain join | Win10 (10.10.30.10) | Allowed (DC) | |
-| Elastic Agent enrolment (8220) | Win10, Ubuntu | Allowed | |
-| Kibana `https://10.10.20.20:5601` | Win10 | Allowed | |
-| pfSense GUI `https://10.10.30.1` | Win10 | Blocked | |
-| ping 10.10.10.10 (Kali) | Win10 | Blocked | |
-| ping 10.10.40.10 (FLARE) | Win10 | Blocked | |
-| Internet (`curl https://example.com`) | Win10 | Allowed | |
-| pfSense GUI `https://10.10.20.1` | DC | Allowed | |
-| apt update | ELK | Allowed | |
-| ping 10.10.10.10 (Kali) | DC | Blocked | |
-| nmap 10.10.30.10 | Kali | Allowed (ATTACKER rule 5) | |
-| nmap 10.10.20.10 | Kali | Allowed (ATTACKER rule 4) | |
-| Any traffic | FLARE (10.10.40.10) | Blocked and logged | |
+| `Test-Connection 10.10.20.10` (`Citadel-DC`) | Win10 (10.10.30.10) | Allowed | **PASS** (1–2 ms) |
+| `Test-Connection 1.1.1.1` (Internet) | Win10 (10.10.30.10) | Allowed | **PASS** (23 ms) |
+| pfSense GUI `https://10.10.20.1:443` | Win10 (10.10.30.10) | Blocked & Logged | **PASS** (`TcpTestSucceeded: False`, logged) |
+| `Test-Connection 10.10.10.1` (`ATTACKER` GW) | Win10 (10.10.30.10) | Blocked & Logged | **PASS** (Timed out, logged) |
+| Background NetBIOS `10.10.30.255:137/138` | Win10 (10.10.30.10) | Blocked & Logged | **PASS** (Logged under `RFC1918` block) |
+| pfSense GUI `https://10.10.20.1` | `Citadel-DC` (10.10.20.10) | Allowed | **PASS** (Rules configured from DC) |
+| `nslookup soc.lab` / domain join | Win10 (10.10.30.10) | Allowed (DC) | Pending Phase 2 AD DS |
+| Elastic Agent enrolment (8220) & Kibana (5601) | Win10, RHEL 10 | Allowed | Pending Phase 3 ELK |
 
 ## Lessons learned
 

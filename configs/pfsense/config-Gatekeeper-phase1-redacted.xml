@@ -1,0 +1,1135 @@
+﻿<pfsense>
+<version>24.6</version>
+<lastchange/>
+<system>
+<optimization>normal</optimization>
+<hostname>pfSense</hostname>
+<domain>home.arpa</domain>
+<dnsallowoverride/>
+<group>
+<name>all</name>
+<description>
+<![CDATA[ All Users ]]>
+</description>
+<scope>system</scope>
+<gid>1998</gid>
+</group>
+<group>
+<name>admins</name>
+<description>
+<![CDATA[ System Administrators ]]>
+</description>
+<scope>system</scope>
+<gid>1999</gid>
+<member>0</member>
+<priv>page-all</priv>
+</group>
+<user>
+<name>admin</name>
+<descr>
+<![CDATA[ System Administrator ]]>
+</descr>
+<scope>system</scope>
+<groupname>admins</groupname>
+<bcrypt-hash>REDACTED</bcrypt-hash>
+<uid>0</uid>
+<priv>user-shell-access</priv>
+</user>
+<nextuid>2000</nextuid>
+<nextgid>2000</nextgid>
+<timeservers>2.pfsense.pool.ntp.org</timeservers>
+<webgui>
+<protocol>https</protocol>
+<loginautocomplete/>
+<ssl-certref>6b1c449791057</ssl-certref>
+<althostnames/>
+<dashboardcolumns>2</dashboardcolumns>
+</webgui>
+<disablenatreflection>yes</disablenatreflection>
+<disablesegmentationoffloading/>
+<disablelargereceiveoffloading/>
+<ipv6allow/>
+<maximumtableentries>400000</maximumtableentries>
+<powerd_ac_mode>hadp</powerd_ac_mode>
+<powerd_battery_mode>hadp</powerd_battery_mode>
+<powerd_normal_mode>hadp</powerd_normal_mode>
+<bogons>
+<interval>monthly</interval>
+</bogons>
+<hn_altq_enable/>
+<earlyshellcmd>/usr/local/bin/php-cgi -f /usr/local/bin/apply_patches.php</earlyshellcmd>
+<timezone>Etc/UTC</timezone>
+</system>
+<interfaces>
+<wan>
+<enable/>
+<if>em0</if>
+<descr>
+<![CDATA[ WAN ]]>
+</descr>
+<ipaddr>dhcp</ipaddr>
+<ipaddrv6>dhcp6</ipaddrv6>
+<blockpriv/>
+<blockbogons/>
+<dhcp6-duid/>
+<dhcp6-ia-pd-len>0</dhcp6-ia-pd-len>
+<gateway/>
+<media/>
+<mediaopt/>
+</wan>
+<lan>
+<descr>
+<![CDATA[ LAN ]]>
+</descr>
+<if>em1</if>
+<enable/>
+<ipaddr>10.10.20.1</ipaddr>
+<subnet>24</subnet>
+<track6-interface>wan</track6-interface>
+<track6-prefix-id>0</track6-prefix-id>
+<media/>
+<mediaopt/>
+<gateway/>
+<ipaddrv6/>
+<subnetv6/>
+<gatewayv6/>
+</lan>
+<opt1>
+<if>em2</if>
+<descr>
+<![CDATA[ ATTACKER ]]>
+</descr>
+<enable/>
+<ipaddr>10.10.10.1</ipaddr>
+<subnet>24</subnet>
+<spoofmac/>
+</opt1>
+<opt2>
+<if>em3</if>
+<descr>
+<![CDATA[ CLIENTS ]]>
+</descr>
+<enable/>
+<ipaddr>10.10.30.1</ipaddr>
+<subnet>24</subnet>
+<spoofmac/>
+</opt2>
+<opt3>
+<if>em4</if>
+<descr>
+<![CDATA[ MALWARE ]]>
+</descr>
+<enable/>
+<spoofmac/>
+<ipaddr>10.10.40.1</ipaddr>
+<subnet>24</subnet>
+</opt3>
+</interfaces>
+<staticroutes/>
+<dhcpd>
+<lan>
+<range>
+<from>10.10.20.10</from>
+<to>10.10.20.245</to>
+</range>
+</lan>
+</dhcpd>
+<dhcpdv6>
+<lan>
+<range>
+<from>::1000</from>
+<to>::2000</to>
+</range>
+<ramode>disabled</ramode>
+<rapriority>medium</rapriority>
+</lan>
+</dhcpdv6>
+<snmpd>
+<syslocation/>
+<syscontact/>
+<rocommunity>public</rocommunity>
+</snmpd>
+<diag>
+<ipv6nat>
+<ipaddr/>
+</ipv6nat>
+</diag>
+<syslog>
+<filterdescriptions>1</filterdescriptions>
+</syslog>
+<nat>
+<outbound>
+<mode>automatic</mode>
+</outbound>
+</nat>
+<filter>
+<rule>
+<id/>
+<tracker>1797294369</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>tcp</protocol>
+<source>
+<address>HOST_DC</address>
+</source>
+<destination>
+<network>(self)</network>
+<port>443</port>
+</destination>
+<descr>
+<![CDATA[ Allow DC access to pfSense WebGUI ]]>
+</descr>
+<updated>
+<time>1797294369</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797294369</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797294418</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>tcp/udp</protocol>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<network>(self)</network>
+<port>53</port>
+</destination>
+<descr>
+<![CDATA[ Allow SERVERS DNS to pfSense ]]>
+</descr>
+<created>
+<time>1797294418</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+<updated>
+<time>1797295214</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+</rule>
+<rule>
+<id/>
+<tracker>1797294474</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>udp</protocol>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<network>(self)</network>
+<port>123</port>
+</destination>
+<descr>
+<![CDATA[ Allow SERVERS NTP to pfSense ]]>
+</descr>
+<updated>
+<time>1797294474</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797294474</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797294729</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>tcp</protocol>
+<source>
+<address>HOST_DC</address>
+</source>
+<destination>
+<address>NET_CLIENTS</address>
+<port>PORTS_MGMT</port>
+</destination>
+<descr>
+<![CDATA[ Allow DC management to CLIENTS ]]>
+</descr>
+<updated>
+<time>1797294729</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797294729</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797294967</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>icmp</protocol>
+<icmptype>any</icmptype>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<address>NET_CLIENTS</address>
+</destination>
+<descr>
+<![CDATA[ Allow SERVERS ping to CLIENTS ]]>
+</descr>
+<updated>
+<time>1797294967</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797294967</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797295019</tracker>
+<type>block</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<network>(self)</network>
+</destination>
+<log/>
+<descr>
+<![CDATA[ Block & log SERVERS to Firewall ]]>
+</descr>
+<updated>
+<time>1797295019</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797295019</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797295082</tracker>
+<type>block</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<address>RFC1918</address>
+</destination>
+<log/>
+<descr>
+<![CDATA[ Block & log SERVERS to RFC1918 ]]>
+</descr>
+<updated>
+<time>1797295082</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797295082</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797295142</tracker>
+<type>pass</type>
+<interface>lan</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_SERVERS</address>
+</source>
+<destination>
+<any/>
+</destination>
+<descr>
+<![CDATA[ Allow SERVERS outbound internet ]]>
+</descr>
+<updated>
+<time>1797295142</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797295142</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797277630</tracker>
+<type>pass</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>tcp</protocol>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<address>HOST_DC</address>
+<port>PORTS_AD_TCP</port>
+</destination>
+<descr>
+<![CDATA[ Allow CLIENTS to DC AD TCP ]]>
+</descr>
+<updated>
+<time>1797277630</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797277630</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797277696</tracker>
+<type>pass</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>udp</protocol>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<address>HOST_DC</address>
+<port>PORTS_AD_UDP</port>
+</destination>
+<descr>
+<![CDATA[ Allow CLIENTS to DC AD UDP ]]>
+</descr>
+<created>
+<time>1797277696</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+<updated>
+<time>1797289799</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+</rule>
+<rule>
+<id/>
+<tracker>1797277757</tracker>
+<type>pass</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>tcp</protocol>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<address>HOST_ELK</address>
+<port>PORTS_ELK</port>
+</destination>
+<descr>
+<![CDATA[ Allow CLIENTS to ELK/Fleet ]]>
+</descr>
+<updated>
+<time>1797277757</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797277757</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797289883</tracker>
+<type>pass</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<protocol>icmp</protocol>
+<icmptype>any</icmptype>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<address>NET_SERVERS</address>
+</destination>
+<descr>
+<![CDATA[ Allow CLIENTS ping to SERVERS ]]>
+</descr>
+<updated>
+<time>1797289883</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797289883</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797290310</tracker>
+<type>block</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<network>(self)</network>
+</destination>
+<log/>
+<descr>
+<![CDATA[ Block & log CLIENTS to Firewall ]]>
+</descr>
+<updated>
+<time>1797290310</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797290310</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797290374</tracker>
+<type>block</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<address>RFC1918</address>
+</destination>
+<log/>
+<descr>
+<![CDATA[ Block & log CLIENTS to RFC1918 ]]>
+</descr>
+<updated>
+<time>1797290374</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797290374</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797290403</tracker>
+<type>pass</type>
+<interface>opt2</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_CLIENTS</address>
+</source>
+<destination>
+<any/>
+</destination>
+<descr>
+<![CDATA[ Allow CLIENTS outbound internet ]]>
+</descr>
+<updated>
+<time>1797290403</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797290403</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<rule>
+<id/>
+<tracker>1797295485</tracker>
+<type>block</type>
+<interface>opt3</interface>
+<ipprotocol>inet</ipprotocol>
+<tag/>
+<tagged/>
+<max/>
+<max-src-nodes/>
+<max-src-conn/>
+<max-src-states/>
+<statetimeout/>
+<statepolicy/>
+<statetype>
+<![CDATA[ keep state ]]>
+</statetype>
+<os/>
+<source>
+<address>NET_MALWARE</address>
+</source>
+<destination>
+<any/>
+</destination>
+<log/>
+<descr>
+<![CDATA[ Block & log all MALWARE traffic ]]>
+</descr>
+<updated>
+<time>1797295485</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</updated>
+<created>
+<time>1797295485</time>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</created>
+</rule>
+<separator>
+<opt2/>
+</separator>
+</filter>
+<shaper/>
+<ipsec/>
+<aliases>
+<alias>
+<name>HOST_DC</name>
+<type>host</type>
+<address>10.10.20.10</address>
+<descr>
+<![CDATA[ Citadel-DC Active Directory Domain Controller ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:04:18 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>HOST_ELK</name>
+<type>host</type>
+<address>10.10.20.20</address>
+<descr>
+<![CDATA[ Sentinel-Eye ELK SIEM and Fleet Server ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:04:39 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>PORTS_AD_TCP</name>
+<type>port</type>
+<address>53 88 135 389 445 464 636 3268 3269 9389 49152:65535</address>
+<descr>
+<![CDATA[ Active Directory / DNS / Kerberos / SMB / RPC TCP ports ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:05:48 +0000||Entry added Mon, 14 Dec 2026 18:07:22 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000||Entry added Mon, 14 Dec 2026 18:08:53 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>PORTS_AD_UDP</name>
+<type>port</type>
+<address>53 88 123 389 464</address>
+<descr>
+<![CDATA[ Active Directory / DNS / Kerberos / NTP UDP ports ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:09:53 +0000||Entry added Mon, 14 Dec 2026 18:09:53 +0000||Entry added Mon, 14 Dec 2026 18:09:53 +0000||Entry added Mon, 14 Dec 2026 18:09:53 +0000||Entry added Mon, 14 Dec 2026 18:09:53 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>PORTS_ELK</name>
+<type>port</type>
+<address>5601 8220 9200 5044</address>
+<descr>
+<![CDATA[ Kibana, Fleet Server, Elasticsearch, and Beats/Logstash TCP ports ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:10:37 +0000||Entry added Mon, 14 Dec 2026 18:10:37 +0000||Entry added Mon, 14 Dec 2026 18:10:37 +0000||Entry added Mon, 14 Dec 2026 18:10:37 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>PORTS_MGMT</name>
+<type>port</type>
+<address>135 445 3389 5985</address>
+<descr>
+<![CDATA[ DC-to-Client RPC, SMB, RDP, and WinRM management ports ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 18:11:13 +0000||Entry added Mon, 14 Dec 2026 18:11:13 +0000||Entry added Mon, 14 Dec 2026 18:11:13 +0000||Entry added Mon, 14 Dec 2026 18:11:13 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>NET_ATTACKER</name>
+<type>network</type>
+<address>10.10.10.0/24</address>
+<descr>
+<![CDATA[ Attacker zone subnet (VMnet10) ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 19:38:09 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>NET_SERVERS</name>
+<type>network</type>
+<address>10.10.20.0/24</address>
+<descr>
+<![CDATA[ Servers zone subnet (VMnet12) ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 19:39:21 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>NET_CLIENTS</name>
+<type>network</type>
+<address>10.10.30.0/24</address>
+<descr>
+<![CDATA[ Clients zone subnet (VMnet13) ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 19:39:45 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>NET_MALWARE</name>
+<type>network</type>
+<address>10.10.40.0/24</address>
+<descr>
+<![CDATA[ Malware sandbox subnet (VMnet14) ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 19:40:18 +0000 ]]>
+</detail>
+</alias>
+<alias>
+<name>RFC1918</name>
+<type>network</type>
+<address>10.0.0.0/8 172.16.0.0/12 192.168.0.0/16</address>
+<descr>
+<![CDATA[ Private IPv4 address space ]]>
+</descr>
+<detail>
+<![CDATA[ Entry added Mon, 14 Dec 2026 19:41:23 +0000||Entry added Mon, 14 Dec 2026 19:41:23 +0000||Entry added Mon, 14 Dec 2026 19:41:23 +0000 ]]>
+</detail>
+</alias>
+</aliases>
+<proxyarp/>
+<cron>
+<item>
+<minute>*/1</minute>
+<hour>*</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/sbin/newsyslog</command>
+</item>
+<item>
+<minute>1</minute>
+<hour>3</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/etc/rc.periodic daily</command>
+</item>
+<item>
+<minute>15</minute>
+<hour>4</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>6</wday>
+<who>root</who>
+<command>/etc/rc.periodic weekly</command>
+</item>
+<item>
+<minute>30</minute>
+<hour>5</hour>
+<mday>1</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/etc/rc.periodic monthly</command>
+</item>
+<item>
+<minute>1,31</minute>
+<hour>0-5</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 adjkerntz -a</command>
+</item>
+<item>
+<minute>1</minute>
+<hour>3</hour>
+<mday>1</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 /etc/rc.update_bogons.sh</command>
+</item>
+<item>
+<minute>1</minute>
+<hour>1</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 /etc/rc.dyndns.update</command>
+</item>
+<item>
+<minute>*/60</minute>
+<hour>*</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 /usr/local/sbin/expiretable -v -t 3600 virusprot</command>
+</item>
+<item>
+<minute>30</minute>
+<hour>12</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 /etc/rc.update_urltables</command>
+</item>
+<item>
+<minute>1</minute>
+<hour>0</hour>
+<mday>*</mday>
+<month>*</month>
+<wday>*</wday>
+<who>root</who>
+<command>/usr/bin/nice -n20 /etc/rc.update_pkg_metadata</command>
+</item>
+</cron>
+<wol/>
+<rrd>
+<enable/>
+</rrd>
+<widgets>
+<sequence>system_information:col1:open:0,disks:col1:open:0,netgate_services_and_support:col2:open:0,interfaces:col2:open:0</sequence>
+<period>10</period>
+</widgets>
+<openvpn/>
+<dnshaper/>
+<unbound>
+<enable/>
+<dnssec/>
+<active_interface/>
+<outgoing_interface/>
+<custom_options/>
+<hideidentity/>
+<hideversion/>
+<dnssecstripped/>
+<qname-minimisation/>
+</unbound>
+<vlans/>
+<qinqs/>
+<revision>
+<time>1797295485</time>
+<description>
+<![CDATA[ admin@10.10.20.10 (Local Database): Firewall: Rules - saved/edited a firewall rule. ]]>
+</description>
+<username>
+<![CDATA[ admin@10.10.20.10 (Local Database) ]]>
+</username>
+</revision>
+<gateways>
+<gateway_item>
+<interface>wan</interface>
+<gateway>dynamic</gateway>
+<name>WAN_DHCP</name>
+<weight>1</weight>
+<ipprotocol>inet</ipprotocol>
+<descr>
+<![CDATA[ Interface WAN_DHCP Gateway ]]>
+</descr>
+<gw_down_kill_states/>
+</gateway_item>
+<gateway_item>
+<interface>wan</interface>
+<gateway/>
+<name>WAN_DHCP6</name>
+<weight>1</weight>
+<ipprotocol>inet6</ipprotocol>
+<descr>
+<![CDATA[ Interface WAN_DHCP6 Gateway ]]>
+</descr>
+<gw_down_kill_states/>
+</gateway_item>
+</gateways>
+<cert>
+<refid>6b1c449791057</refid>
+<descr>
+<![CDATA[ GUI default (6b1c449791057) ]]>
+</descr>
+<autorenew>enabled</autorenew>
+<type>server</type>
+<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJSGQ2ZUxFakIzb0l3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakZqTkRRNU56a3hNRFUzTUI0WERUSTJNVEl4TVRFNE5EUXpPVm9YCkRUSTNNRFl5T1RFNE5EUXpPVm93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakZqTkRRNQpOemt4TURVM01JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBNUZKcTZFZ0JHZnM1CjNOQkFTZytkK3dJOFlXL2dlSkpLUW9YS0xjZWd4M0ptMXI4MFJJNGJyOGlLYlVnaE55UU9OUmc3MFQrQkRPbVUKRTdyYzQxeXNxSnZSdmtUeVljZHJQem5HblNmM21kRVhSWWlNS2pOMzA0cGVIaU9YRDZkUjZDK0lrQ2svVXlKcwpHQWF0eFNRQzQ1TEZUektGb1I3RE4xb3lSZnJPLzh1ZTNteFovNk1GbmVOUmhaWHFxeHlpUHZYYVgvZFowbjh1Ck93cW9wbnBrOUt4ajNDVDFRZDFWc0dacWZ2cWRKUU9xeW53cGpsdm9teUU4Q0xRSlVwNjhCV3luOUxRZUFUdm8KckhWMTFwS1E1d3cwWEVaaXQwbmtVUE80Qm1ZdG5WZWZjbW5maldWajVSVmszbFdMaW9IVFN5Mm1wN0p6OW1IOQpqdmZKLzdaNmt3SURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZBWTg4am5GTE5hMTVhcHBJTTNsTndPTAo4ZFVxTUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZYQm1VMlZ1YzJVdE5tSXgKWXpRME9UYzVNVEExTjRJSUhkNmVMRWpCM29Jd0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVndabE5sYm5ObExUWmlNV00wTkRrM09URXdOVGN3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFDeEphZWlrYlVhalBTeERrQnB5T3JhVlkyMldtNFk3aWVRSEpUZHoKTmxEcXNZTUtMWWpJMGpqaFNWdENqTHR6d2x5c1Q1WS9mVG9vYUhBV2U3OFBHa3g2ZkVrOWZjUjRRWDZ4eWJzbQpoYXBaRFlxN0diUlRQMk9RZ0hOS3h2anoxYi8zbnVVbDluYVh6b25uVER4dXJUWkFOdit3YXNvSml6MUN4YUxiCi83UlpIWVpFZVFna0JXLzFXcEhoR2VHSGFGeHh1YzIwdFM0d0xmbFF4WmxpRkFiS1AwVjRjL25uYVF1WHd6bW8KWWk5Wm1rd1ppTDZPc1ZVbFRMZGRaOXB3MlRrRWt0akZYQnlQSElxWVMzbnViU3RPYzlvemhuMllVbTlLRlgvRgpFNGhsQnNTcXYycnJGQWxRRjdYL1hucDFTVHdDQWc1STBweW5yakd3L21rM3lXbz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
+<prv>REDACTED</prv>
+</cert>
+<installedpackages>
+<package>
+<name>System Patches</name>
+<internal_name>System_Patches</internal_name>
+<descr>
+<![CDATA[ A package to apply and maintain custom system patches. ]]>
+</descr>
+<version>2.3.6_1</version>
+<configurationfile>systempatches.xml</configurationfile>
+<include_file>/usr/local/pkg/patches.inc</include_file>
+</package>
+<menu>
+<name>Patches</name>
+<section>System</section>
+<url>/system_patches.php</url>
+</menu>
+</installedpackages>
+<ppps/>
+</pfsense>
