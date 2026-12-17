@@ -1,63 +1,41 @@
 # Lab Status (single source of truth)
 
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 Update this file in the same commit as every change.
 
 ## Done
 
-- [x] Repo created and scaffolded
-- [x] Design decision: one host-only VMnet per zone (no VLAN tags), documented in docs/network-plan.md
-- [x] pfSense CE 2.9.2 installed, wizard done, five interfaces up (VM: SOC-FW01-pfSense)
-- [x] Kali (SOC-ATK01-Kali) on ATTACKER, 10.10.10.10/24, internet and DNS verified
-- [x] Firewall aliases created (NET_SERVERS, NET_CLIENTS, NET_MALWARE, NET_ATTACKER, RFC1918)
-- [x] ATTACKER rules built and tested (see docs/firewall-rules.md)
-- [x] DMZ design documented (docs/dmz-plan.md), not built
-- [x] Phase 1 rules designed for CLIENTS, SERVERS, MALWARE (docs/firewall-rules.md), not yet applied
-- [x] Static host IP plan and INC-001 layer-2 constraint documented (docs/network-plan.md)
-- [x] Roadmap, RAM profiles and stop rule documented (docs/roadmap.md)
-- [x] Live 7-VM inventory and pre-flight fixes documented (docs/vm-inventory.md)
-- [x] Step-by-step build checklist and AI rules added (docs/step-by-step-build.md, AGENTS.md)
-- [x] Reusable Sysmon config (sysmon-modular v4.90) and incident template imported (configs/sysmon/, incidents/_TEMPLATE/)
-- [x] **Stage 0 Pre-Flight complete** — RAM caps tuned (`Gatekeeper` 1024 MB, `Red-Viper` 2048 MB, `Sentinel-Eye` 5120 MB); `Windows 10 x64 (2)` renamed to `Win10-Client` on `VMnet13` (`10.10.30.10/24`)
-- [x] **Phase 1 Network & Firewall complete & verified (2026-12-15)** — 11 aliases, `CLIENTS` (7 rules), `SERVERS` (Anti-Lockout + 8 rules, allow-all deleted), `MALWARE` (explicit block+log), verification passed, redacted XML committed (`configs/pfsense/config-Gatekeeper-phase1-redacted.xml`), snapshot `04-phase1-zones-verified` taken (`docs/PHASE1-COMPLETION-LOG.md`)
-- [x] **Phase 2 AD & Telemetry spec finalized** (`docs/phase2-ad-spec.md`) and v2 AD check scripts imported (`scripts/detection/`)
+- [x] Repo created and scaffolded; one host-only VMnet per zone (`docs/network-plan.md`)
+- [x] **Stage 0 & Phase 1 Network Segmentation complete & verified (2026-12-15)** — `Gatekeeper` (pfSense CE 2.9.2), 11 aliases, `CLIENTS` / `SERVERS` / `MALWARE` rules verified, redacted XML committed (`configs/pfsense/config-Gatekeeper-phase1-redacted.xml`), snapshot `04-phase1-zones-verified` (`docs/PHASE1-COMPLETION-LOG.md`)
+- [x] **Phase 2 Active Directory & Endpoint Baseline complete (2026-12-17)** — `CITADEL-DC` (`10.10.20.10`, domain `soc.lab`, DNS) and `WIN10-CLIENT` (`10.10.30.10`), `Sysmon64` (`sysmon-modular` v4.90) + PowerShell `4104` logging active
+- [x] **Phase 3 SIEM Core & Forwarder Ingestion complete (2026-12-17)** — Pivoted `Sentinel-Eye` (`10.10.20.20`, Ubuntu Server 24.04.5 LTS, `3824 MB` RAM / `1.3 GiB` active) to **Splunk Enterprise 10.0.2** (`:8000` Web restricted to `SERVERS`, `:9997` receiver open from `CLIENTS`); **Splunk Universal Forwarder 10.0.2** deployed on `CITADEL-DC` and `WIN10-CLIENT` (`configs/splunk/uf-inputs.conf`), Sysmon `NT SERVICE\SplunkForwarder` channel SDDL resolved, snapshots `02-phase3-uf-ready` saved
+- [x] **Phase 4 XML Field Parsing & First Scheduled Alert verified (2026-12-17)** — `Splunk_TA_windows` (`10.0.1`) + `Splunk_TA_microsoft_sysmon` (`5.0.0`) installed (`03-phase4-ta-ready`), `23,193+` events/24h verified across `windows` and `sysmon` indexes, end-to-end `T1059.001` validation passed, Scheduled Alert #1 (`T1059.001 - Encoded PowerShell Execution`, Cron `*/5 * * * *`) active (`docs/PHASE2-4-SPLUNK-TELEMETRY-LOG.md`)
 
-## Next (in order, see docs/step-by-step-build.md & docs/phase2-ad-spec.md)
+## Next (in order)
 
-P2 Active Directory & Endpoint Auditing (`Citadel-DC` + `Win10-Client`) — **IN PROGRESS**
+P5 Detection Engineering, Network Telemetry & Investigation Cases — **ACTIVE NOW**
 
-- [ ] Promote `Citadel-DC` (`10.10.20.10`) as `soc.lab` (`SOC`) DC + DNS (forwarder `10.10.20.1`) + reverse zones
-- [ ] Create `OU=Corp` structure, groups (`SOC-Analysts`, `IT-Helpdesk`), users (`adm_kuro`, `j.doe`, `m.benali`), and service fixtures (`svc_asrep`, `svc_http`)
-- [ ] Configure `SOC-Baseline-Telemetry` GPO (4688 cmdline, PowerShell 4103/4104), `auditpol` subcategories, and `DC=soc,DC=lab` replication SACL
-- [ ] Remove temporary `1.1.1.1` DNS from `Win10-Client`, join `WIN10-CLIENT` (`10.10.30.10`) to `soc.lab`, move to `OU=Workstations`
-- [ ] Deploy Sysmon (`configs/sysmon/sysmonconfig.xml`) on `Citadel-DC` and `Win10-Client`, verify events, take `02-*` snapshots
+- [ ] Pre-simulation check: verify `WIN10-CLIENT` domain-user logon telemetry (`soc.lab`) and restore the 6 `ATTACKER` (`opt1` / `VMnet10` `10.10.10.0/24`) pass/block rules on `Gatekeeper` before bringing `Red-Viper` online
+- [ ] Ingest `Gatekeeper` pfSense firewall logs (+ Suricata EVE) into Splunk (`index=network`) for cross-zone correlation
+- [ ] Deploy Core SPL + Sigma Detection Pack:
+  - [x] `T1059.001` Encoded PowerShell Execution (Sysmon `1` + PS `4104`)
+  - [ ] `T1136.001` / `T1098` Account Creation & Privileged Group Modification (`4720`, `4728`, `4732`)
+  - [ ] `T1110` Authentication Brute-Force & Success Correlation (`4625` → `4624`)
+  - [ ] `T1543.003` / `T1053.005` Persistence via Service Installation or Scheduled Task (`7045` / `4697` / `4698` / Sysmon `1`)
+  - [ ] `T1003.001` LSASS Memory Access (`Sysmon EventCode=10`)
+  - [ ] `T1558.003` / `T1558.004` / `T1003.006` AD Identity Detections (`4768`, `4769` RC4 `0x17`, `4662` Replication)
+- [ ] Build **Splunk SOC Overview & Triage Dashboard** (alert feed, logon anomalies, Sysmon process tree, firewall blocks)
+- [ ] Execute & document structured v3 SOC investigation cases (`INC-001` to `INC-006`) + L1 Alert Triage Pack (TP / BTP / FP)
 
-P3 SIEM Core & Fleet Enrollment (`Sentinel-Eye` + `Gatekeeper` Suricata + Endpoints)
+P6 Multi-SIEM & Portfolio Polish (Job-Skill Layer)
 
-- [ ] Install Ubuntu Server 24.04 LTS on `Sentinel-Eye` (`10.10.20.20`), pin one Elastic 9.x version (ES heap 2 GB)
-- [ ] Stand up Elasticsearch, Kibana, and Fleet Server with TLS
-- [ ] Bump `Gatekeeper` RAM to 1536 MB; configure Suricata with EVE JSON forwarded over TCP
-- [ ] Enroll `Citadel-DC`, `Win10-Client`, and `Redhat-Hydra` (`10.10.30.20`) into Elastic Fleet and verify Healthy telemetry
+- [ ] Microsoft Sentinel mini-lab (port 2–3 detections to **KQL** via Azure Arc + AMA — pairs with **SC-200**)
+- [ ] Detection-as-Code GitHub Actions (`sigma-cli` compiling `detection/sigma/*.yml` → Splunk SPL, Sentinel KQL, Elastic)
+- [ ] 3-minute video walkthrough + final portfolio README makeover
 
-P4 Re-validate (weeks 3-4, stop rule at end of week 4)
+## Known Notes & Safeguards
 
-- [ ] Re-run INC-001 to INC-005 (INC-001 as insider scenario), plus PtH flat vs segmented
-- [ ] Kibana alert connector, dashboards, export all rules
-
-P5 Job-skill layer (weeks 4-6)
-
-- [ ] Sentinel mini-lab, Splunk BOTS, detection-as-code CI, triage pack, phishing case, video, README
-
-## Planned (later)
-
-- [ ] DMZ zone: VMnet15, 10.10.50.0/24, new pfSense NIC, Ubuntu web host (docs/dmz-plan.md)
-- [ ] DMZ firewall rules and ATTACKER-to-DMZ pass rule
-- [ ] Web host services and telemetry (Apache/Nginx, SSH, auditd, Elastic Agent)
-- [ ] INC-008 to INC-011 (web exploitation, SSH brute force, Linux privesc, DMZ pivot)
-
-## Known risks
-
-- 16 GB host RAM: run one RAM profile at a time (docs/roadmap.md).
-- `ATTACKER` (`opt1` / `em2`) currently has no pass rules in `config-Gatekeeper-phase1-redacted.xml` (implicit default-deny) — safe during AD & SIEM setup; restore the 6 `ATTACKER` rules from `docs/firewall-rules.md` before Phase 4 validation scenarios.
-- Manage pfSense from `Citadel-DC` (`10.10.20.10` → `https://10.10.20.1`) or VM console.
+- **16 GB host RAM win:** Switching `Sentinel-Eye` to Splunk Enterprise 10.0.2 (`3.8 GB` allocated, `1.3 GiB` used) cut Core Profile RAM down to **~10.7 GB** total across `Gatekeeper` + `CITADEL-DC` + `Sentinel-Eye` + `WIN10-CLIENT` + `Red-Viper`.
+- **Zone reminder:** `Red-Viper` (`kal`) sits on **`VMnet10` (`10.10.10.0/24`, `ATTACKER` / `opt1`)**. `10.10.40.0/24` (`VMnet14`, `opt3`) is `MALWARE` (`Reaper-Lab`), which is air-gapped deny-all.
+- **Splunk Web access:** Restricted to `SERVERS` (`http://10.10.20.20:8000` from `CITADEL-DC`); blocked from `CLIENTS` by design.

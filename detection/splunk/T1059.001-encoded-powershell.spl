@@ -1,0 +1,6 @@
+` Alert #1: T1059.001 - Encoded PowerShell Execution
+` Schedule: Cron */5 * * * * | Window: -15m@m to now | Severity: High
+` Validated: 2026-12-17 on WIN10-CLIENT (Sysmon EventCode=1 + PowerShell EventCode=4104 correlation)
+
+index=sysmon EventCode=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe") (CommandLine="*-enc*" OR CommandLine="*-EncodedCommand*" OR CommandLine="*-e *")
+| table _time, host, User, ParentImage, Image, CommandLine

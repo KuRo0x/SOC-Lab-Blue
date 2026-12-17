@@ -1,0 +1,28 @@
+title: Suspicious Encoded PowerShell Command Line Execution
+id: 9b4e1d22-7c84-4d2e-9a51-3f8c2c105901
+status: experimental
+description: Detects PowerShell process creation using Base64 encoded command switches (-enc, -EncodedCommand, -e), validated in SOC-Lab-Blue via Sysmon EventID 1 and correlated with EventID 4104 ScriptBlockText.
+author: Walid Ait Zaouit (KuRo)
+date: 2026-12-17
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_cli:
+        CommandLine|contains:
+            - ' -enc '
+            - ' -EncodedCommand '
+            - ' -e '
+    condition: selection_img and selection_cli
+falsepositives:
+    - Legitimate administrative automation or software deployment wrappers using encoded arguments
+level: high
