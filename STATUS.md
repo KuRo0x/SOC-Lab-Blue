@@ -1,6 +1,6 @@
 # Lab Status (single source of truth)
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 Update this file in the same commit as every change.
 
@@ -11,6 +11,7 @@ Update this file in the same commit as every change.
 - [x] **Phase 2 Active Directory & Endpoint Baseline complete (2026-12-17)** — `CITADEL-DC` (`10.10.20.10`, domain `soc.lab`, DNS) and `WIN10-CLIENT` (`10.10.30.10`), `Sysmon64` (`sysmon-modular` v4.90) + PowerShell `4104` logging active
 - [x] **Phase 3 SIEM Core & Forwarder Ingestion complete (2026-12-17)** — Pivoted `Sentinel-Eye` (`10.10.20.20`, Ubuntu Server 24.04.5 LTS, `3824 MB` RAM / `1.3 GiB` active) to **Splunk Enterprise 10.0.2** (`:8000` Web restricted to `SERVERS`, `:9997` receiver open from `CLIENTS`); **Splunk Universal Forwarder 10.0.2** deployed on `CITADEL-DC` and `WIN10-CLIENT` (`configs/splunk/uf-inputs.conf`), Sysmon `NT SERVICE\SplunkForwarder` channel SDDL resolved, snapshots `02-phase3-uf-ready` saved
 - [x] **Phase 4 XML Field Parsing & First Scheduled Alert verified (2026-12-17)** — `Splunk_TA_windows` (`10.0.1`) + `Splunk_TA_microsoft_sysmon` (`5.0.0`) installed (`03-phase4-ta-ready`), `23,193+` events/24h verified across `windows` and `sysmon` indexes, end-to-end `T1059.001` validation passed, Scheduled Alert #1 (`T1059.001 - Encoded PowerShell Execution`, Cron `*/5 * * * *`) active (`docs/PHASE2-4-SPLUNK-TELEMETRY-LOG.md`)
+- [x] **Repo published Public with Splunk 10.0.2 architecture README (2026-12-18)** — Verified zero secrets committed; ready for portfolio review while Phase 5 detections & cases are added
 
 ## Next (in order)
 
